@@ -42,12 +42,7 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/
 
       - name: Configure Pages
-        # enablement: true turns on GitHub Pages (Actions source) for the repo if
-        # it isn't already, using the workflow's pages:write permission — so the
-        # first deploy doesn't require flipping Settings → Pages by hand.
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
