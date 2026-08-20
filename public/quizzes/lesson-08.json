@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-08",
+  "lessonId": "lesson-08",
+  "title": "Deleting Documents and CRUD Recap",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What does db.users.deleteMany({}) do?",
+      "options": [
+        { "id": "a", "text": "Deletes nothing, because the filter is empty" },
+        { "id": "b", "text": "Deletes every document in the collection, but keeps the collection and its indexes" },
+        { "id": "c", "text": "Deletes only the first document" },
+        { "id": "d", "text": "Drops the whole collection including indexes" }
+      ],
+      "answer": "b",
+      "explanation": "An empty filter matches all documents, so deleteMany({}) removes them all — but the collection, its indexes, and options remain."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "You want to remove a collection entirely, including its indexes and options, as fast as possible. Which do you use?",
+      "options": [
+        { "id": "a", "text": "deleteMany({})" },
+        { "id": "b", "text": "drop()" },
+        { "id": "c", "text": "deleteOne({})" },
+        { "id": "d", "text": "remove({})" }
+      ],
+      "answer": "b",
+      "explanation": "drop() removes the whole collection — documents, indexes, and options — in one metadata operation, faster than deleting document by document."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "What is a soft delete?",
+      "options": [
+        { "id": "a", "text": "Deleting a document but keeping a backup on disk automatically" },
+        { "id": "b", "text": "Marking a document as deleted with a flag and excluding it from reads, instead of removing it" },
+        { "id": "c", "text": "Deleting only half of a document's fields" },
+        { "id": "d", "text": "A delete that MongoDB can automatically undo" }
+      ],
+      "answer": "b",
+      "explanation": "A soft delete flags a document (e.g. deleted: true) and filters it out of queries, keeping the data for audit or undo rather than erasing it."
+    },
+    {
+      "id": "q4",
+      "type": "match-pair",
+      "prompt": "Match each CRUD operation to a primary method.",
+      "pairs": [
+        { "left": "Create", "right": "insertOne / insertMany" },
+        { "left": "Read", "right": "find / findOne" },
+        { "left": "Update", "right": "updateOne / updateMany" },
+        { "left": "Delete", "right": "deleteOne / deleteMany" }
+      ],
+      "explanation": "CRUD maps to insert, find, update, and delete methods — with the consistent one-vs-many split across read, update, and delete."
+    },
+    {
+      "id": "q5",
+      "type": "fill-blank",
+      "prompt": "A delete result reports how many documents were removed in the field ____.",
+      "answer": ["deletedCount", "deleted count"],
+      "explanation": "deletedCount tells you how many documents the delete removed; 0 means the filter matched nothing."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "Which are safe habits before running a deleteMany? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Run the same filter with find or countDocuments first to preview what will be removed" },
+        { "id": "b", "text": "Double-check the filter is not accidentally {}" },
+        { "id": "c", "text": "Consider a soft delete if the data may need to be recovered" },
+        { "id": "d", "text": "Assume deletes can be undone, so no checks are needed" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Preview the filter, make sure it isn't an accidental empty filter, and consider soft deletes for recoverable data. Hard deletes cannot be undone."
+    }
+  ]
+}

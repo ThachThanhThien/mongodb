@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-06",
+  "lessonId": "lesson-06",
+  "title": "Reading Data: Querying with find()",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What does the filter { category: \"office\", inStock: true } match?",
+      "options": [
+        { "id": "a", "text": "Documents where category is \"office\" OR inStock is true" },
+        { "id": "b", "text": "Documents where category is \"office\" AND inStock is true" },
+        { "id": "c", "text": "All documents, because two fields are given" },
+        { "id": "d", "text": "Documents where either field is missing" }
+      ],
+      "answer": "b",
+      "explanation": "Multiple fields in one filter are combined with implicit AND — every listed condition must match."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "How do you match the `city` field inside an embedded `address` object?",
+      "options": [
+        { "id": "a", "text": "{ address: city == \"London\" }" },
+        { "id": "b", "text": "{ \"address.city\": \"London\" }" },
+        { "id": "c", "text": "{ address->city: \"London\" }" },
+        { "id": "d", "text": "{ city: \"London\" } only" }
+      ],
+      "answer": "b",
+      "explanation": "Dot notation in quotes addresses a nested field: \"address.city\" means the city field inside the address object."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "When `tags` is an array, what does { tags: \"office\" } match?",
+      "options": [
+        { "id": "a", "text": "Only documents where tags equals exactly the single-value array [\"office\"]" },
+        { "id": "b", "text": "Documents whose tags array contains the value \"office\"" },
+        { "id": "c", "text": "Nothing, because you can't query arrays this way" },
+        { "id": "d", "text": "Documents where tags is a string equal to \"office\"" }
+      ],
+      "answer": "b",
+      "explanation": "An equality filter on an array field matches when the array contains the value, so { tags: \"office\" } matches any document whose tags array includes \"office\"."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "To match documents where price is greater than 5, you write { price: { ____: 5 } }.",
+      "answer": ["$gt", "gt"],
+      "explanation": "$gt is the greater-than comparison operator, placed inside the field's value: { price: { $gt: 5 } }."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "db.orders.find({ qty: 3 }) returns nothing, though a document seems to have qty 3. What is a likely cause?",
+      "options": [
+        { "id": "a", "text": "qty is stored as the string \"3\", and queries are type-sensitive" },
+        { "id": "b", "text": "find() cannot compare numbers" },
+        { "id": "c", "text": "You must use findOne for numbers" },
+        { "id": "d", "text": "Numbers are never indexed" }
+      ],
+      "answer": "a",
+      "explanation": "Queries match by exact type, so the number 3 won't match the string \"3\". Store qty as a number, or query the type that's stored."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each query piece to its meaning.",
+      "pairs": [
+        { "left": "find({})", "right": "Match every document" },
+        { "left": "findOne({ name: \"Ada\" })", "right": "Return the first matching document or null" },
+        { "left": "{ price: { $lte: 20 } }", "right": "price is less than or equal to 20" },
+        { "left": "countDocuments({ city: \"London\" })", "right": "Count matches without fetching them" }
+      ],
+      "explanation": "An empty filter matches all; findOne returns one document or null; $lte is a range condition; countDocuments returns a count."
+    }
+  ]
+}

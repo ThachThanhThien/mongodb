@@ -1,0 +1,80 @@
+{
+  "id": "quiz-lesson-05",
+  "lessonId": "lesson-05",
+  "title": "Creating Data: Inserting Documents",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "You call db.users.insertOne({ name: \"Ada\" }) without an _id. What happens to _id?",
+      "options": [
+        { "id": "a", "text": "The insert fails because _id is required and missing" },
+        { "id": "b", "text": "MongoDB generates an ObjectId and returns it as insertedId" },
+        { "id": "c", "text": "The _id is left empty until you set it" },
+        { "id": "d", "text": "The name field is used as the _id" }
+      ],
+      "answer": "b",
+      "explanation": "When you don't supply _id, MongoDB generates an ObjectId for it and reports it in the result as insertedId."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "In a default (ordered) insertMany([a, bad, c]) where `bad` fails, what is the result?",
+      "options": [
+        { "id": "a", "text": "a is inserted; bad fails and stops the batch; c is not attempted" },
+        { "id": "b", "text": "All three are inserted" },
+        { "id": "c", "text": "None are inserted" },
+        { "id": "d", "text": "a and c are inserted; only bad fails" }
+      ],
+      "answer": "a",
+      "explanation": "An ordered insertMany processes documents in order and stops at the first failure, so a is inserted, bad fails, and c is never attempted."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "Which option makes insertMany attempt every document and report failures at the end?",
+      "options": [
+        { "id": "a", "text": "{ ordered: true }" },
+        { "id": "b", "text": "{ ordered: false }" },
+        { "id": "c", "text": "{ upsert: true }" },
+        { "id": "d", "text": "{ multi: true }" }
+      ],
+      "answer": "b",
+      "explanation": "{ ordered: false } performs an unordered insert: MongoDB attempts all documents and only the bad ones fail."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "Inserting a document whose _id already exists raises a duplicate-key error with code ____.",
+      "answer": ["11000", "E11000"],
+      "explanation": "Error code 11000 (shown as E11000) is the duplicate-key error, raised by the unique _id index when an _id collides."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Which are good reasons to prefer insertMany over a loop of insertOne? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "It uses one batch instead of one round trip per document" },
+        { "id": "b", "text": "It is significantly faster for many documents" },
+        { "id": "c", "text": "It returns all the inserted ids together" },
+        { "id": "d", "text": "It disables the _id uniqueness check" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "insertMany batches the write (fewer round trips, faster) and returns all insertedIds. It does not disable _id uniqueness — duplicates still fail."
+    },
+    {
+      "id": "q6",
+      "type": "multiple-choice",
+      "prompt": "Which document-insertion methods are deprecated and should be avoided? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "insert()" },
+        { "id": "b", "text": "save()" },
+        { "id": "c", "text": "insertOne()" },
+        { "id": "d", "text": "insertMany()" }
+      ],
+      "answer": ["a", "b"],
+      "explanation": "The legacy insert() and save() helpers are deprecated in mongosh; use the modern insertOne() and insertMany()."
+    }
+  ]
+}

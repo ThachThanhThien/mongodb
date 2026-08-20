@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-22",
+  "lessonId": "lesson-22",
+  "title": "Performance Tuning with explain()",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which explain() mode actually runs the query and reports real numbers like documents examined?",
+      "options": [
+        { "id": "a", "text": "queryPlanner" },
+        { "id": "b", "text": "executionStats" },
+        { "id": "c", "text": "verbose" },
+        { "id": "d", "text": "summary" }
+      ],
+      "answer": "b",
+      "explanation": "executionStats runs the query and reports nReturned, totalKeysExamined, totalDocsExamined, and executionTimeMillis. queryPlanner only shows the chosen plan without running it."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "In a query plan, what does a COLLSCAN stage usually indicate?",
+      "options": [
+        { "id": "a", "text": "The query used an index efficiently" },
+        { "id": "b", "text": "No usable index applied, so every document was scanned" },
+        { "id": "c", "text": "The query was covered" },
+        { "id": "d", "text": "The results were returned already sorted" }
+      ],
+      "answer": "b",
+      "explanation": "COLLSCAN is a collection scan — MongoDB read every document because no index applied. Seeing it where you expected IXSCAN means you should add an index."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "What does a SORT stage in the winning plan tell you?",
+      "options": [
+        { "id": "a", "text": "The query is covered" },
+        { "id": "b", "text": "The results were sorted in memory because no index supplied the order — add an index to remove it" },
+        { "id": "c", "text": "The index is unique" },
+        { "id": "d", "text": "The query used _id" }
+      ],
+      "answer": "b",
+      "explanation": "A SORT stage is an in-memory sort (subject to a memory limit). An index covering the sort order (ESR) lets the index supply the order and removes the SORT stage."
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "Which executionStats pattern indicates an efficient query?",
+      "options": [
+        { "id": "a", "text": "nReturned much smaller than totalDocsExamined" },
+        { "id": "b", "text": "nReturned ≈ totalKeysExamined ≈ totalDocsExamined" },
+        { "id": "c", "text": "totalDocsExamined equals the whole collection size" },
+        { "id": "d", "text": "executionTimeMillis is always 0" }
+      ],
+      "answer": "b",
+      "explanation": "When examined counts are close to returned, the query examined about as much as it returned — a tight, well-indexed query. A big gap means wasted work."
+    },
+    {
+      "id": "q5",
+      "type": "fill-blank",
+      "prompt": "To find slow operations from real traffic, enable the database ____, which records them to the system.profile collection.",
+      "answer": ["profiler", "Profiler"],
+      "explanation": "The database profiler records operations slower than a threshold into system.profile, surfacing the queries worth explaining and tuning."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each explain plan symptom to its fix.",
+      "pairs": [
+        { "left": "COLLSCAN", "right": "Add an index matching the filter" },
+        { "left": "SORT stage", "right": "Add/extend an index covering the sort order (ESR)" },
+        { "left": "totalDocsExamined ≫ nReturned", "right": "Use a more selective / compound index" },
+        { "left": "FETCH on a tiny projection", "right": "Add projected fields to the index (covered query)" }
+      ],
+      "explanation": "Each symptom points to an indexing fix: index the filter, index the sort, improve selectivity, or cover the projection."
+    }
+  ]
+}

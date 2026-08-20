@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-14",
+  "lessonId": "lesson-14",
+  "title": "The Aggregation Pipeline: Getting Started",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "How does an aggregation pipeline process documents?",
+      "options": [
+        { "id": "a", "text": "All stages run at once on the whole collection independently" },
+        { "id": "b", "text": "Documents flow in order through the stages; each stage transforms the stream from the previous one" },
+        { "id": "c", "text": "Only the last stage runs; earlier ones are ignored" },
+        { "id": "d", "text": "Stages run in a random order chosen by the server" }
+      ],
+      "answer": "b",
+      "explanation": "A pipeline is an ordered array of stages; the output of each stage is the input of the next, so order matters."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Inside a pipeline, what does the string \"$amount\" refer to?",
+      "options": [
+        { "id": "a", "text": "The literal text 'amount'" },
+        { "id": "b", "text": "The value of the amount field (a field path)" },
+        { "id": "c", "text": "A new field named $amount" },
+        { "id": "d", "text": "An error — you cannot use $ in strings" }
+      ],
+      "answer": "b",
+      "explanation": "A leading $ marks a field path — \"$amount\" means the value of the amount field. Without the $, it's a literal string."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "In a $group stage, what is the _id?",
+      "options": [
+        { "id": "a", "text": "The document's ObjectId" },
+        { "id": "b", "text": "The group key — one output document is produced per distinct _id value" },
+        { "id": "c", "text": "A required unique index" },
+        { "id": "d", "text": "The number of groups" }
+      ],
+      "answer": "b",
+      "explanation": "In $group, _id is the group key; setting it to a field groups by that field, and setting it to null aggregates the whole collection into one result."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "To count the documents in each group, use the accumulator { $sum: ____ }.",
+      "answer": ["1", "one"],
+      "explanation": "{ $sum: 1 } adds one for each document in the group, producing a count."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "Why should $match usually come before $group?",
+      "options": [
+        { "id": "a", "text": "It filters raw documents early, shrinking the stream and allowing index use, before the expensive grouping" },
+        { "id": "b", "text": "$match only works as the last stage" },
+        { "id": "c", "text": "$group cannot run without a preceding $match" },
+        { "id": "d", "text": "Order never affects performance" }
+      ],
+      "answer": "a",
+      "explanation": "An early $match reduces the number of documents entering $group and can use an index; matching after $group filters computed groups and can't use an index."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each aggregation accumulator to what it computes over a group.",
+      "pairs": [
+        { "left": "$sum", "right": "Total of values (or a count with $sum: 1)" },
+        { "left": "$avg", "right": "Average of values" },
+        { "left": "$push", "right": "Collect all values into an array" },
+        { "left": "$addToSet", "right": "Collect distinct values into an array" }
+      ],
+      "explanation": "$sum totals (or counts), $avg averages, $push collects every value, and $addToSet collects unique values."
+    }
+  ]
+}

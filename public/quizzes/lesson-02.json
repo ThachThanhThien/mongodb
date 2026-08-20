@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-02",
+  "lessonId": "lesson-02",
+  "title": "Documents, BSON, and Data Types",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "How does MongoDB actually store documents?",
+      "options": [
+        { "id": "a", "text": "As plain JSON text files" },
+        { "id": "b", "text": "As BSON (Binary JSON), a binary format with more types than JSON" },
+        { "id": "c", "text": "As CSV rows" },
+        { "id": "d", "text": "As XML" }
+      ],
+      "answer": "b",
+      "explanation": "MongoDB stores documents as BSON — Binary JSON — which adds types JSON lacks and is tuned for storage and traversal. mongosh only displays Extended JSON for readability."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "Which statements about the _id field are TRUE? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Every document is required to have an _id" },
+        { "id": "b", "text": "_id must be unique within its collection" },
+        { "id": "c", "text": "_id can be changed at any time after insert" },
+        { "id": "d", "text": "If you don't supply _id, MongoDB generates an ObjectId" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "_id is required, unique, and immutable, and MongoDB auto-generates an ObjectId when you don't provide one. It cannot be changed after it is set."
+    },
+    {
+      "id": "q3",
+      "type": "fill-blank",
+      "prompt": "The default 12-byte identifier MongoDB generates for _id is called an ____.",
+      "answer": ["ObjectId", "objectid", "Object Id"],
+      "explanation": "The default _id value is an ObjectId — 12 bytes made of a timestamp, a random value, and an incrementing counter."
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "You need to store a product price and never lose a cent to rounding. Which BSON type should you use?",
+      "options": [
+        { "id": "a", "text": "Double" },
+        { "id": "b", "text": "Decimal128 (NumberDecimal)" },
+        { "id": "c", "text": "String" },
+        { "id": "d", "text": "Int32" }
+      ],
+      "answer": "b",
+      "explanation": "Decimal128 stores exact base-10 decimals, so money doesn't drift the way binary floating-point Doubles can (0.1 + 0.2 ≠ 0.3)."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "What is the maximum size of a single BSON document?",
+      "options": [
+        { "id": "a", "text": "1 MB" },
+        { "id": "b", "text": "16 MB" },
+        { "id": "c", "text": "256 MB" },
+        { "id": "d", "text": "There is no limit" }
+      ],
+      "answer": "b",
+      "explanation": "A single BSON document cannot exceed 16 MB, which discourages unbounded document growth."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each BSON type to what it is best used for.",
+      "pairs": [
+        { "left": "Date", "right": "A point in time" },
+        { "left": "Decimal128", "right": "Exact decimals such as money" },
+        { "left": "ObjectId", "right": "A default unique identifier" },
+        { "left": "Array", "right": "An ordered list of values" }
+      ],
+      "explanation": "Date stores a moment in time, Decimal128 stores exact decimals, ObjectId is the default _id identifier, and Array holds an ordered list."
+    }
+  ]
+}

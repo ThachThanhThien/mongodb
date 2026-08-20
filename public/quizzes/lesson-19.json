@@ -1,0 +1,80 @@
+{
+  "id": "quiz-lesson-19",
+  "lessonId": "lesson-19",
+  "title": "Multi-Document ACID Transactions",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which operation is atomic in MongoDB WITHOUT needing a transaction?",
+      "options": [
+        { "id": "a", "text": "A write to a single document, even across its embedded fields and arrays" },
+        { "id": "b", "text": "Any two updateOne calls to different documents" },
+        { "id": "c", "text": "A read across two collections" },
+        { "id": "d", "text": "Nothing is atomic without a transaction" }
+      ],
+      "answer": "a",
+      "explanation": "A write to one document is always atomic, including its embedded fields and arrays — which is why embedding co-changing data avoids the need for a transaction."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What deployment is required to run multi-document transactions?",
+      "options": [
+        { "id": "a", "text": "A bare standalone mongod is enough" },
+        { "id": "b", "text": "A replica set or a sharded cluster (a single-node replica set works for local dev)" },
+        { "id": "c", "text": "MongoDB Atlas only, never local" },
+        { "id": "d", "text": "Two separate databases on one server" }
+      ],
+      "answer": "b",
+      "explanation": "Transactions require a replica set or sharded cluster; a standalone mongod can't run them. They arrived for replica sets in 4.0 and sharded clusters in 4.2."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which are true about multi-document transactions? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Their writes are invisible to others until commit" },
+        { "id": "b", "text": "An abort rolls back all their writes" },
+        { "id": "c", "text": "They are time-limited and add overhead" },
+        { "id": "d", "text": "They should be the default for every multi-write operation" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Transactions isolate writes until commit, roll back on abort, and are time-limited with overhead. They should be used deliberately, not as a default replacement for schema design."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "The four guarantees a transaction provides are summarized by the acronym ____.",
+      "answer": ["ACID", "acid"],
+      "explanation": "ACID stands for Atomicity, Consistency, Isolation, and Durability."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "Why prefer session.withTransaction(fn) in application code?",
+      "options": [
+        { "id": "a", "text": "It disables isolation for speed" },
+        { "id": "b", "text": "It automatically retries the transaction on transient errors and commit-unknown results" },
+        { "id": "c", "text": "It removes the need for a replica set" },
+        { "id": "d", "text": "It makes the transaction never time out" }
+      ],
+      "answer": "b",
+      "explanation": "withTransaction runs your callback and correctly retries the whole transaction on transient errors (like write conflicts) and unknown commit results."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "Inside a transaction, an operation is run via the plain `db` handle instead of the session. What happens?",
+      "options": [
+        { "id": "a", "text": "It joins the transaction automatically" },
+        { "id": "b", "text": "It runs outside the transaction and commits immediately, so it won't roll back on abort" },
+        { "id": "c", "text": "It causes the whole server to stop" },
+        { "id": "d", "text": "Nothing — handles are interchangeable" }
+      ],
+      "answer": "b",
+      "explanation": "Only operations run through the session are part of the transaction; a plain db operation executes independently and won't roll back if the transaction aborts."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-15",
+  "lessonId": "lesson-15",
+  "title": "Core Aggregation Stages",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "You want to add a computed `total` field while keeping every other field. Which stage should you use?",
+      "options": [
+        { "id": "a", "text": "$project: { total: { $multiply: [\"$price\", \"$qty\"] } }" },
+        { "id": "b", "text": "$set: { total: { $multiply: [\"$price\", \"$qty\"] } }" },
+        { "id": "c", "text": "$unset: [\"total\"]" },
+        { "id": "d", "text": "$match: { total: { $multiply: [\"$price\", \"$qty\"] } }" }
+      ],
+      "answer": "b",
+      "explanation": "$set (alias $addFields) adds or overwrites a field while keeping all others. A $project listing only `total` would drop the rest."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What happens to fields you don't list (or compute) in a $project stage?",
+      "options": [
+        { "id": "a", "text": "They are kept unchanged" },
+        { "id": "b", "text": "They are dropped (except _id unless you exclude it)" },
+        { "id": "c", "text": "They are moved to a sub-document" },
+        { "id": "d", "text": "$project fails" }
+      ],
+      "answer": "b",
+      "explanation": "$project is selective: unlisted, uncomputed fields are removed. _id is kept unless you explicitly set _id: 0."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "How are operands written for an arithmetic operator like $multiply inside an expression?",
+      "options": [
+        { "id": "a", "text": "As an object: { $multiply: { price: qty } }" },
+        { "id": "b", "text": "As an array of operands: { $multiply: [\"$price\", \"$qty\"] }" },
+        { "id": "c", "text": "As a string: \"$price * $qty\"" },
+        { "id": "d", "text": "$multiply takes no operands" }
+      ],
+      "answer": "b",
+      "explanation": "Arithmetic and comparison expression operators take an array of operands, e.g. { $multiply: [\"$price\", \"$qty\"] } and { $gt: [\"$price\", 100] }."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "The if-then-else expression operator, taking [condition, then, else], is ____.",
+      "answer": ["$cond", "cond"],
+      "explanation": "$cond evaluates a condition and returns the then-value or else-value, e.g. { $cond: [ { $gt: [\"$price\", 100] }, \"big\", \"small\" ] }."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "Why should a $sort precede a $group that uses $first or $last?",
+      "options": [
+        { "id": "a", "text": "$group requires a $sort to run at all" },
+        { "id": "b", "text": "$first/$last return values by stream order, so the result is only meaningful if the stream was sorted first" },
+        { "id": "c", "text": "It makes $group use less memory" },
+        { "id": "d", "text": "$sort converts numbers to strings" }
+      ],
+      "answer": "b",
+      "explanation": "$first and $last pick the first/last document of each group in stream order, so you must sort the stream beforehand for a meaningful result."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each stage/operator to its purpose.",
+      "pairs": [
+        { "left": "$project", "right": "Select and compute fields (drops unlisted)" },
+        { "left": "$set / $addFields", "right": "Add or overwrite fields, keep the rest" },
+        { "left": "$unset", "right": "Remove named fields" },
+        { "left": "$ifNull", "right": "Provide a default for a missing/null value" }
+      ],
+      "explanation": "$project selects, $set augments, $unset removes, and $ifNull supplies a default when a field is absent or null."
+    }
+  ]
+}

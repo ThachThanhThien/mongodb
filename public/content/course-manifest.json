@@ -1,0 +1,410 @@
+[
+  {
+    "id": "lesson-01",
+    "slug": "what-is-mongodb",
+    "title": "What Is MongoDB?",
+    "level": "beginner",
+    "order": 1,
+    "duration": 16,
+    "file": "beginner/what-is-mongodb.md",
+    "summary": "What MongoDB is — an open-source document database that stores data as flexible, JSON-like documents grouped into collections — how that differs from relational tables, the vocabulary you will use throughout the course, and an honest look at when a document database is and is not the right tool.",
+    "tags": [
+      "foundations",
+      "nosql",
+      "documents",
+      "database",
+      "overview"
+    ]
+  },
+  {
+    "id": "lesson-02",
+    "slug": "documents-and-bson",
+    "title": "Documents, BSON, and Data Types",
+    "level": "beginner",
+    "order": 2,
+    "duration": 18,
+    "file": "beginner/documents-and-bson.md",
+    "summary": "What a MongoDB document really is — a BSON record, not plain JSON — the extra data types BSON adds (ObjectId, Date, Decimal128, and more), the required and immutable _id field with its auto-generated ObjectId, and the size and shape limits every document must respect.",
+    "tags": [
+      "bson",
+      "data-types",
+      "objectid",
+      "_id",
+      "documents"
+    ]
+  },
+  {
+    "id": "lesson-03",
+    "slug": "installation-and-mongosh",
+    "title": "Installing MongoDB and the mongosh Shell",
+    "level": "beginner",
+    "order": 3,
+    "duration": 18,
+    "file": "beginner/installation-and-mongosh.md",
+    "summary": "How to get a running MongoDB — a local Community Server with the mongod process or a free MongoDB Atlas cluster in the cloud — how to connect with the mongosh shell using a connection string, and the handful of shell commands (show dbs, use, show collections) you'll use in every lesson.",
+    "tags": [
+      "installation",
+      "mongosh",
+      "atlas",
+      "mongod",
+      "setup"
+    ]
+  },
+  {
+    "id": "lesson-04",
+    "slug": "databases-and-collections",
+    "title": "Databases and Collections",
+    "level": "beginner",
+    "order": 4,
+    "duration": 17,
+    "file": "beginner/databases-and-collections.md",
+    "summary": "How MongoDB organizes data into databases and collections — how they are created lazily or explicitly, the naming rules and reserved databases, the collection namespace, the automatic _id index every collection gets, and specialized collection kinds like capped collections.",
+    "tags": [
+      "databases",
+      "collections",
+      "namespaces",
+      "naming",
+      "capped-collections"
+    ]
+  },
+  {
+    "id": "lesson-05",
+    "slug": "inserting-documents",
+    "title": "Creating Data: Inserting Documents",
+    "level": "beginner",
+    "order": 5,
+    "duration": 18,
+    "file": "beginner/inserting-documents.md",
+    "summary": "The C in CRUD — how to add documents with insertOne and insertMany, what MongoDB returns and how _id is assigned, the difference between ordered and unordered bulk inserts, the duplicate-key error, and why the legacy insert helpers are best avoided.",
+    "tags": [
+      "insert",
+      "create",
+      "insertone",
+      "insertmany",
+      "bulk"
+    ]
+  },
+  {
+    "id": "lesson-06",
+    "slug": "querying-documents",
+    "title": "Reading Data: Querying with find()",
+    "level": "beginner",
+    "order": 6,
+    "duration": 20,
+    "file": "beginner/querying-documents.md",
+    "summary": "The R in CRUD — how to read documents with find() and findOne(), how a query filter matches by implicit equality, combining conditions with implicit AND, reaching into nested fields and arrays with dot notation, a first taste of comparison operators, and why queries are type- and case-sensitive.",
+    "tags": [
+      "find",
+      "read",
+      "query",
+      "findone",
+      "dot-notation"
+    ]
+  },
+  {
+    "id": "lesson-07",
+    "slug": "updating-documents",
+    "title": "Updating Documents",
+    "level": "beginner",
+    "order": 7,
+    "duration": 20,
+    "file": "beginner/updating-documents.md",
+    "summary": "The U in CRUD — modifying documents with updateOne and updateMany using update operators like $set, $unset, and $inc, replacing a whole document with replaceOne, creating-or-updating with upsert, and avoiding the classic footgun of accidentally overwriting an entire document.",
+    "tags": [
+      "update",
+      "updateone",
+      "set",
+      "upsert",
+      "replaceone"
+    ]
+  },
+  {
+    "id": "lesson-08",
+    "slug": "deleting-documents",
+    "title": "Deleting Documents and CRUD Recap",
+    "level": "beginner",
+    "order": 8,
+    "duration": 17,
+    "file": "beginner/deleting-documents.md",
+    "summary": "The D in CRUD — removing documents with deleteOne and deleteMany, clearing a whole collection with drop() versus deleteMany({}), the idea of soft deletes, and a consolidating recap of the full create-read-update-delete cycle you've now learned.",
+    "tags": [
+      "delete",
+      "deleteone",
+      "deletemany",
+      "crud",
+      "drop"
+    ]
+  },
+  {
+    "id": "lesson-09",
+    "slug": "query-operators",
+    "title": "Query Operators in Depth",
+    "level": "intermediate",
+    "order": 9,
+    "duration": 22,
+    "file": "intermediate/query-operators.md",
+    "summary": "A thorough tour of MongoDB's query operators — comparison ($gt, $in, $ne), logical ($and, $or, $not, $nor), element ($exists, $type), evaluation ($regex, $expr), and array operators ($all, $elemMatch, $size) — with the syntax rules that keep complex filters correct.",
+    "tags": [
+      "operators",
+      "comparison",
+      "logical",
+      "elemmatch",
+      "exists"
+    ]
+  },
+  {
+    "id": "lesson-10",
+    "slug": "sorting-projection-cursors",
+    "title": "Projection, Sorting, Limiting, and Cursors",
+    "level": "intermediate",
+    "order": 10,
+    "duration": 20,
+    "file": "intermediate/sorting-projection-cursors.md",
+    "summary": "Shaping and controlling query results — choosing which fields come back with projection, ordering with sort, taking a slice with limit and skip, how a cursor lets you iterate large result sets, and why deep skip-based pagination is a trap.",
+    "tags": [
+      "projection",
+      "sort",
+      "limit",
+      "cursors",
+      "pagination"
+    ]
+  },
+  {
+    "id": "lesson-11",
+    "slug": "indexes-basics",
+    "title": "Indexes: Making Queries Fast",
+    "level": "intermediate",
+    "order": 11,
+    "duration": 21,
+    "file": "intermediate/indexes-basics.md",
+    "summary": "Why queries without an index do a slow collection scan, how a single-field index speeds up matching and sorting, the real costs indexes carry (storage and slower writes), how to create, list, and drop indexes, and how a unique index enforces no-duplicates.",
+    "tags": [
+      "indexes",
+      "performance",
+      "createindex",
+      "unique",
+      "collscan"
+    ]
+  },
+  {
+    "id": "lesson-12",
+    "slug": "data-modeling",
+    "title": "Data Modeling: Embedding vs. Referencing",
+    "level": "intermediate",
+    "order": 12,
+    "duration": 22,
+    "file": "intermediate/data-modeling.md",
+    "summary": "The central design decision in MongoDB — whether to embed related data inside a document or reference it by _id and join later — driven by how data is accessed together, the relationship's cardinality, document growth against the 16 MB cap, and how often the data changes.",
+    "tags": [
+      "data-modeling",
+      "embedding",
+      "referencing",
+      "schema-design",
+      "cardinality"
+    ]
+  },
+  {
+    "id": "lesson-13",
+    "slug": "schema-validation",
+    "title": "Schema Validation with JSON Schema",
+    "level": "intermediate",
+    "order": 13,
+    "duration": 20,
+    "file": "intermediate/schema-validation.md",
+    "summary": "How to enforce structure on a flexible-schema collection using $jsonSchema — declaring required fields, types, and value constraints; choosing validationLevel and validationAction; adding validation to an existing collection with collMod; and why validation complements, not contradicts, MongoDB's flexibility.",
+    "tags": [
+      "schema-validation",
+      "jsonschema",
+      "validator",
+      "bsontype",
+      "collmod"
+    ]
+  },
+  {
+    "id": "lesson-14",
+    "slug": "aggregation-basics",
+    "title": "The Aggregation Pipeline: Getting Started",
+    "level": "intermediate",
+    "order": 14,
+    "duration": 21,
+    "file": "intermediate/aggregation-basics.md",
+    "summary": "How the aggregation pipeline processes documents through an ordered series of stages, the essential stages $match, $group, $sort, and $limit, how field paths and accumulators like $sum and $avg compute results, and why stage order matters for both correctness and performance.",
+    "tags": [
+      "aggregation",
+      "pipeline",
+      "match",
+      "group",
+      "accumulators"
+    ]
+  },
+  {
+    "id": "lesson-15",
+    "slug": "aggregation-stages",
+    "title": "Core Aggregation Stages",
+    "level": "intermediate",
+    "order": 15,
+    "duration": 22,
+    "file": "intermediate/aggregation-stages.md",
+    "summary": "Reshaping documents in the pipeline — $project to select and compute fields, $addFields/$set to augment without dropping, $unset to remove, and the expression operators ($multiply, $concat, $cond, date operators) that build computed values, plus the extra $group accumulators.",
+    "tags": [
+      "aggregation",
+      "project",
+      "addfields",
+      "expressions",
+      "stages"
+    ]
+  },
+  {
+    "id": "lesson-16",
+    "slug": "update-operators-arrays",
+    "title": "Update Operators and Working with Arrays",
+    "level": "intermediate",
+    "order": 16,
+    "duration": 21,
+    "file": "intermediate/update-operators-arrays.md",
+    "summary": "Modifying arrays inside documents — adding elements with $push and $addToSet, removing them with $pull and $pop, updating specific elements with the positional operators $, $[], and $[<id>] plus arrayFilters, and bounding an array's growth with $push and $slice.",
+    "tags": [
+      "arrays",
+      "push",
+      "pull",
+      "positional",
+      "arrayfilters"
+    ]
+  },
+  {
+    "id": "lesson-17",
+    "slug": "aggregation-advanced",
+    "title": "Advanced Aggregation: $lookup, $unwind, and $facet",
+    "level": "advanced",
+    "order": 17,
+    "duration": 23,
+    "file": "advanced/aggregation-advanced.md",
+    "summary": "Joining and reshaping across collections in the pipeline — $lookup to perform a left outer join by reference, $unwind to flatten an array into one document per element, and $facet to run several sub-pipelines over the same input for dashboard-style results in a single query.",
+    "tags": [
+      "aggregation",
+      "lookup",
+      "unwind",
+      "facet",
+      "joins"
+    ]
+  },
+  {
+    "id": "lesson-18",
+    "slug": "indexing-advanced",
+    "title": "Advanced Indexing and Query Planning",
+    "level": "advanced",
+    "order": 18,
+    "duration": 23,
+    "file": "advanced/indexing-advanced.md",
+    "summary": "Indexes beyond a single field — compound indexes and the prefix rule, ordering their fields with the Equality-Sort-Range (ESR) guideline, multikey indexes over arrays and their limits, specialized index types (text, hashed, TTL, partial), and covered queries answered from the index alone.",
+    "tags": [
+      "compound-index",
+      "multikey",
+      "esr",
+      "text-index",
+      "covered-query"
+    ]
+  },
+  {
+    "id": "lesson-19",
+    "slug": "transactions",
+    "title": "Multi-Document ACID Transactions",
+    "level": "advanced",
+    "order": 19,
+    "duration": 22,
+    "file": "advanced/transactions.md",
+    "summary": "When single-document atomicity isn't enough — how MongoDB's multi-document transactions give ACID guarantees across several documents and collections, the session-based API to start/commit/abort them, their deployment and performance requirements, and why good schema design should usually make them the exception.",
+    "tags": [
+      "transactions",
+      "acid",
+      "sessions",
+      "atomicity",
+      "multi-document"
+    ]
+  },
+  {
+    "id": "lesson-20",
+    "slug": "replication",
+    "title": "Replication and High Availability",
+    "level": "advanced",
+    "order": 20,
+    "duration": 22,
+    "file": "advanced/replication.md",
+    "summary": "How a replica set keeps copies of your data across servers for high availability — the primary and secondaries, the oplog they replicate, automatic failover through elections that need a majority, read preference and write concern, and why replication gives redundancy rather than write scaling.",
+    "tags": [
+      "replication",
+      "replica-set",
+      "failover",
+      "oplog",
+      "high-availability"
+    ]
+  },
+  {
+    "id": "lesson-21",
+    "slug": "sharding",
+    "title": "Sharding and Horizontal Scaling",
+    "level": "advanced",
+    "order": 21,
+    "duration": 23,
+    "file": "advanced/sharding.md",
+    "summary": "How sharding scales MongoDB horizontally by partitioning a collection across many servers — the shards, config servers, and mongos routers that make up a sharded cluster, how a shard key splits data into chunks, why the shard key is the most important and hardest-to-get-right decision, and ranged versus hashed sharding.",
+    "tags": [
+      "sharding",
+      "shard-key",
+      "horizontal-scaling",
+      "mongos",
+      "chunks"
+    ]
+  },
+  {
+    "id": "lesson-22",
+    "slug": "performance-tuning",
+    "title": "Performance Tuning with explain()",
+    "level": "advanced",
+    "order": 22,
+    "duration": 23,
+    "file": "advanced/performance-tuning.md",
+    "summary": "Diagnosing and fixing slow queries — reading an explain() plan to tell an index scan from a collection scan, using executionStats to compare documents examined against documents returned, spotting expensive in-memory sorts, and the profiling tools that surface slow operations in production.",
+    "tags": [
+      "performance",
+      "explain",
+      "executionstats",
+      "query-planner",
+      "profiling"
+    ]
+  },
+  {
+    "id": "lesson-23",
+    "slug": "security-and-deployment",
+    "title": "Security, Authentication, and Production Deployment",
+    "level": "advanced",
+    "order": 23,
+    "duration": 22,
+    "file": "advanced/security-and-deployment.md",
+    "summary": "Running MongoDB safely in production — enabling access control with authentication, granting least-privilege access through role-based authorization, encrypting traffic with TLS and restricting network exposure, backing up your data, and the deployment choices that keep a cluster reliable.",
+    "tags": [
+      "security",
+      "authentication",
+      "authorization",
+      "rbac",
+      "deployment"
+    ]
+  },
+  {
+    "id": "lesson-24",
+    "slug": "capstone-blog-platform",
+    "title": "Capstone: Designing a Blog Platform's Data Model",
+    "level": "advanced",
+    "order": 24,
+    "duration": 24,
+    "file": "advanced/capstone-blog-platform.md",
+    "summary": "A end-to-end capstone that ties the whole course together — designing the collections, embed-vs-reference decisions, indexes, validation, aggregations, and transactions for a real blog platform, so you can see how documents, CRUD, indexing, modeling, aggregation, and production concerns fit into one coherent system.",
+    "tags": [
+      "capstone",
+      "data-modeling",
+      "schema-design",
+      "indexes",
+      "aggregation"
+    ]
+  }
+]

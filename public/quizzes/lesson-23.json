@@ -1,0 +1,80 @@
+{
+  "id": "quiz-lesson-23",
+  "lessonId": "lesson-23",
+  "title": "Security, Authentication, and Production Deployment",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the most common cause of real-world MongoDB data breaches?",
+      "options": [
+        { "id": "a", "text": "Using too many indexes" },
+        { "id": "b", "text": "A MongoDB exposed to the internet with no authentication enabled" },
+        { "id": "c", "text": "Storing dates as strings" },
+        { "id": "d", "text": "Running an aggregation pipeline" }
+      ],
+      "answer": "b",
+      "explanation": "The classic breach is an internet-exposed, unauthenticated MongoDB; automated scanners find the open port and access or ransom the data. Always enable auth and restrict the network."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What is the difference between authentication and authorization?",
+      "options": [
+        { "id": "a", "text": "They are the same thing" },
+        { "id": "b", "text": "Authentication verifies who you are; authorization (RBAC) determines what you may do via roles" },
+        { "id": "c", "text": "Authentication encrypts data; authorization compresses it" },
+        { "id": "d", "text": "Authorization logs you in; authentication assigns permissions" }
+      ],
+      "answer": "b",
+      "explanation": "Authentication proves identity (e.g. SCRAM); authorization uses role-based access control to decide what an authenticated user is permitted to do."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "Following least privilege, what roles should a typical application user have?",
+      "options": [
+        { "id": "a", "text": "root, so it can do anything" },
+        { "id": "b", "text": "readWrite on only the one database it needs" },
+        { "id": "c", "text": "clusterAdmin on the whole cluster" },
+        { "id": "d", "text": "No roles at all" }
+      ],
+      "answer": "b",
+      "explanation": "Grant only what's needed — usually readWrite on a single database — so a leaked credential can't touch other databases or administer the cluster."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "Which measures protect a production MongoDB deployment? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Enable TLS to encrypt traffic in transit" },
+        { "id": "b", "text": "Restrict bindIp / firewall the port to app servers only" },
+        { "id": "c", "text": "Take backups and test restoring them" },
+        { "id": "d", "text": "Expose port 27017 to the public internet for convenience" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "TLS, restricted network exposure, and tested backups all harden a deployment. Exposing the port publicly is exactly what to avoid."
+    },
+    {
+      "id": "q5",
+      "type": "fill-blank",
+      "prompt": "MongoDB grants permissions through roles using ____ (three-letter abbreviation) — role-based access control.",
+      "answer": ["RBAC", "rbac"],
+      "explanation": "RBAC (role-based access control) grants users roles, each a bundle of permissions, enabling least-privilege access."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "Why should production MongoDB run as a replica set rather than a standalone?",
+      "options": [
+        { "id": "a", "text": "Standalones cannot store more than one collection" },
+        { "id": "b", "text": "A replica set provides automatic failover and redundancy (and is required for transactions); a standalone is a single point of failure" },
+        { "id": "c", "text": "Replica sets disable authentication" },
+        { "id": "d", "text": "Standalones cannot use indexes" }
+      ],
+      "answer": "b",
+      "explanation": "A replica set gives high availability through failover and is required for multi-document transactions; a standalone server is a single point of failure."
+    }
+  ]
+}

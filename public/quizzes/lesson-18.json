@@ -1,0 +1,78 @@
+{
+  "id": "quiz-lesson-18",
+  "lessonId": "lesson-18",
+  "title": "Advanced Indexing and Query Planning",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "You have a compound index { a: 1, b: 1 }. Which query can it serve efficiently?",
+      "options": [
+        { "id": "a", "text": "A query filtering on b alone" },
+        { "id": "b", "text": "A query filtering on a (or a and b together)" },
+        { "id": "c", "text": "Only queries filtering on both a and b, never a alone" },
+        { "id": "d", "text": "No queries — compound indexes are unused" }
+      ],
+      "answer": "b",
+      "explanation": "The prefix rule: a compound index serves queries that use a leading subset of its keys, so { a: 1, b: 1 } helps queries on a and on a + b, but not on b alone."
+    },
+    {
+      "id": "q2",
+      "type": "ordering",
+      "prompt": "Using the ESR rule, order these field categories as they should appear in a compound index.",
+      "items": [
+        { "id": "equality", "text": "Equality-matched fields" },
+        { "id": "sort", "text": "Sort fields" },
+        { "id": "range", "text": "Range-matched fields" }
+      ],
+      "answer": ["equality", "sort", "range"],
+      "explanation": "ESR = Equality, then Sort, then Range — so the index narrows by equality, returns rows already sorted, and applies the range last (avoiding an in-memory sort)."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "What is the key limitation of multikey (array) indexes?",
+      "options": [
+        { "id": "a", "text": "Arrays cannot be indexed at all" },
+        { "id": "b", "text": "A single compound index cannot include two array fields (no parallel arrays)" },
+        { "id": "c", "text": "Multikey indexes must be unique" },
+        { "id": "d", "text": "They only work on numbers" }
+      ],
+      "answer": "b",
+      "explanation": "A multikey index stores one entry per array element; indexing two array fields together would explode combinatorially, so MongoDB forbids a compound index over two arrays."
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "What is a covered query?",
+      "options": [
+        { "id": "a", "text": "A query protected by authentication" },
+        { "id": "b", "text": "A query answered entirely from an index, with no document fetch, because the index contains every field it needs" },
+        { "id": "c", "text": "A query that returns all documents" },
+        { "id": "d", "text": "A query that always uses a TTL index" }
+      ],
+      "answer": "b",
+      "explanation": "A covered query has all needed fields (filter and projection) in one index, so MongoDB answers from the index alone (no FETCH) — usually requiring _id: 0."
+    },
+    {
+      "id": "q5",
+      "type": "fill-blank",
+      "prompt": "A ____ index on a date field with expireAfterSeconds makes MongoDB automatically delete documents past the expiry.",
+      "answer": ["TTL", "ttl"],
+      "explanation": "A TTL (time-to-live) index expires documents automatically after a set number of seconds — ideal for sessions, logs, and caches."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each specialized index type to its purpose.",
+      "pairs": [
+        { "left": "Text index", "right": "$text word search over string fields" },
+        { "left": "Hashed index", "right": "Even write distribution for hashed sharding" },
+        { "left": "Partial index", "right": "Index only documents matching a filter" },
+        { "left": "Multikey index", "right": "Index each element of an array field" }
+      ],
+      "explanation": "Text indexes power $text search, hashed indexes spread writes for sharding, partial indexes cover a subset, and multikey indexes cover array contents."
+    }
+  ]
+}

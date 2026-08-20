@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-24",
+  "lessonId": "lesson-24",
+  "title": "Capstone: Designing a Blog Platform's Data Model",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "In the blog design, why are comments stored in a separate collection referencing the post, rather than embedded?",
+      "options": [
+        { "id": "a", "text": "Embedding is not allowed for text" },
+        { "id": "b", "text": "Comments are potentially unbounded per post, so embedding would risk the 16 MB document limit and bloat every post read" },
+        { "id": "c", "text": "References are always faster than embedding" },
+        { "id": "d", "text": "Comments cannot be indexed when embedded" }
+      ],
+      "answer": "b",
+      "explanation": "A popular post can accumulate huge numbers of comments (one-to-squillions); referencing keeps posts small and comments scalable, avoiding the 16 MB cap."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "Which modeling choices in the blog design are justified? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Embed tags as a bounded array read with the post" },
+        { "id": "b", "text": "Denormalize authorName onto the post to avoid a join in the feed" },
+        { "id": "c", "text": "Reference likes as one document per user+post" },
+        { "id": "d", "text": "Embed every comment inside the post document" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Bounded tags are embedded, authorName is denormalized to skip a join, and likes are referenced (many-to-many). Embedding unbounded comments is the anti-pattern to avoid."
+    },
+    {
+      "id": "q3",
+      "type": "fill-blank",
+      "prompt": "Storing a cached value like likeCount on the post to avoid counting on every read is called ____ (the deliberate duplication of data).",
+      "answer": ["denormalization", "denormalisation", "denormalizing"],
+      "explanation": "Denormalization stores a cached/duplicated value (likeCount, authorName) to avoid a join or a repeated count, trading some duplication for read speed."
+    },
+    {
+      "id": "q4",
+      "type": "ordering",
+      "prompt": "Order the design steps used to build the blog's data model.",
+      "items": [
+        { "id": "model", "text": "Model the collections (embed vs. reference)" },
+        { "id": "index", "text": "Index for the real queries" },
+        { "id": "validate", "text": "Add validation for critical fields" },
+        { "id": "aggregate", "text": "Write aggregations for features (feed, tag cloud)" }
+      ],
+      "answer": ["model", "index", "validate", "aggregate"],
+      "explanation": "Model around access patterns first, then index the resulting queries, add validation for the fields the app depends on, and build the aggregations that power features."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "Which operation is a single-document update that does NOT need a transaction?",
+      "options": [
+        { "id": "a", "text": "Adding a comment and incrementing the post's commentCount" },
+        { "id": "b", "text": "Liking a post and incrementing likeCount" },
+        { "id": "c", "text": "Editing a post's own title and tags" },
+        { "id": "d", "text": "Transferring money between two accounts" }
+      ],
+      "answer": "c",
+      "explanation": "Editing a post's own fields (title, tags) is a single-document update, which is already atomic. The others touch multiple documents and may warrant a transaction."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each blog entity to its chosen modeling approach.",
+      "pairs": [
+        { "left": "Tags on a post", "right": "Embedded array (bounded, read together)" },
+        { "left": "Comments", "right": "Referenced collection (unbounded per post)" },
+        { "left": "Likes", "right": "Referenced, one doc per user+post (many-to-many)" },
+        { "left": "likeCount", "right": "Denormalized cached counter" }
+      ],
+      "explanation": "Bounded read-together data is embedded (tags); unbounded/many-to-many data is referenced (comments, likes); and a counter is denormalized to avoid counting on every read."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "quiz-lesson-10",
+  "lessonId": "lesson-10",
+  "title": "Projection, Sorting, Limiting, and Cursors",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "In a projection, how do you return only `name` and `email` and drop `_id`?",
+      "options": [
+        { "id": "a", "text": "{ name: 1, email: 1 }" },
+        { "id": "b", "text": "{ name: 1, email: 1, _id: 0 }" },
+        { "id": "c", "text": "{ name: 0, email: 0 }" },
+        { "id": "d", "text": "{ _id: 1 }" }
+      ],
+      "answer": "b",
+      "explanation": "_id is included by default, so you must add _id: 0 alongside your inclusions — the one allowed mix of include and exclude."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "You chain .limit(5).skip(10).sort({ price: -1 }). In what order does the server apply them?",
+      "options": [
+        { "id": "a", "text": "limit, then skip, then sort (call order)" },
+        { "id": "b", "text": "sort, then skip, then limit" },
+        { "id": "c", "text": "skip, then limit, then sort" },
+        { "id": "d", "text": "It is undefined" }
+      ],
+      "answer": "b",
+      "explanation": "Regardless of the order you call them, MongoDB applies sort, then skip, then limit."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "Why is skip-based pagination slow for deep pages?",
+      "options": [
+        { "id": "a", "text": "skip re-sorts the whole collection each time" },
+        { "id": "b", "text": "The server must still walk past all the skipped documents to reach the page" },
+        { "id": "c", "text": "skip disables the index" },
+        { "id": "d", "text": "limit stops working after page 10" }
+      ],
+      "answer": "b",
+      "explanation": "skip(n) makes the server pass over the first n documents, so deeper pages cost more; range (keyset) pagination jumps straight to the next page using the index."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "find() returns a ____ — a server-side pointer that streams results in batches rather than all at once.",
+      "answer": ["cursor", "Cursor"],
+      "explanation": "A cursor lets you iterate large result sets with bounded memory instead of materializing everything at once."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "What can happen if you sort a large result set with no supporting index?",
+      "options": [
+        { "id": "a", "text": "Nothing — unindexed sorts are always free" },
+        { "id": "b", "text": "The in-memory sort can hit a memory limit and fail unless it can use disk" },
+        { "id": "c", "text": "MongoDB silently returns unsorted results" },
+        { "id": "d", "text": "The collection is automatically indexed" }
+      ],
+      "answer": "b",
+      "explanation": "Sorts without a supporting index run in memory and are subject to a memory limit, so a large unindexed sort can fail — frequent sorts deserve an index."
+    },
+    {
+      "id": "q6",
+      "type": "ordering",
+      "prompt": "Order these steps to build an efficient 'most recent 10 posts, titles only' query.",
+      "items": [
+        { "id": "filter", "text": "find({ published: true }) to select matching docs" },
+        { "id": "project", "text": "Project { title: 1, createdAt: 1 } to trim fields" },
+        { "id": "sort", "text": "sort({ createdAt: -1 }) newest first" },
+        { "id": "limit", "text": "limit(10) to take the top 10" }
+      ],
+      "answer": ["filter", "project", "sort", "limit"],
+      "explanation": "Filter to the matching set, project the fields you need, sort newest first, then limit to 10 — an index on createdAt makes the sort+limit fast."
+    }
+  ]
+}

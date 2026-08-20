@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-09",
+  "lessonId": "lesson-09",
+  "title": "Query Operators in Depth",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which query best expresses 'role is admin, editor, or viewer'?",
+      "options": [
+        { "id": "a", "text": "{ role: { $all: [\"admin\", \"editor\", \"viewer\"] } }" },
+        { "id": "b", "text": "{ role: { $in: [\"admin\", \"editor\", \"viewer\"] } }" },
+        { "id": "c", "text": "{ role: [\"admin\", \"editor\", \"viewer\"] }" },
+        { "id": "d", "text": "{ $or: \"admin editor viewer\" }" }
+      ],
+      "answer": "b",
+      "explanation": "$in matches a field against any value in a list — the clean way to say 'equals any of these'. $all is for arrays that must contain all listed values."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "On an array field, why prefer { scores: { $elemMatch: { $gt: 50, $lt: 90 } } } over { scores: { $gt: 50, $lt: 90 } }?",
+      "options": [
+        { "id": "a", "text": "$elemMatch is faster to type" },
+        { "id": "b", "text": "$elemMatch requires one array element to satisfy both conditions; without it, different elements can satisfy each" },
+        { "id": "c", "text": "The two queries are identical" },
+        { "id": "d", "text": "$elemMatch disables indexing" }
+      ],
+      "answer": "b",
+      "explanation": "Without $elemMatch, one element can satisfy $gt:50 and a different element $lt:90. $elemMatch ties all sub-conditions to a single element."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "How do you find documents that do NOT have a `phone` field at all?",
+      "options": [
+        { "id": "a", "text": "{ phone: null }" },
+        { "id": "b", "text": "{ phone: { $exists: false } }" },
+        { "id": "c", "text": "{ phone: { $ne: true } }" },
+        { "id": "d", "text": "{ $not: \"phone\" }" }
+      ],
+      "answer": "b",
+      "explanation": "{ phone: { $exists: false } } matches documents that lack the field entirely. { phone: null } would also match documents that have the field set to null."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "Which statements about logical operators are TRUE? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "$or takes an array of condition documents" },
+        { "id": "b", "text": "Listing multiple fields in one filter already means AND" },
+        { "id": "c", "text": "$not negates a single operator expression" },
+        { "id": "d", "text": "$or can take a single object instead of an array" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "$or/$and/$nor require an array of condition documents; multiple fields are implicitly ANDed; $not negates one operator expression. $or does not accept a bare object."
+    },
+    {
+      "id": "q5",
+      "type": "fill-blank",
+      "prompt": "To compare two fields of the SAME document (e.g. spent > budget) inside a query, use the ____ operator.",
+      "answer": ["$expr", "expr"],
+      "explanation": "$expr allows aggregation expressions in a query, enabling comparisons between two fields of the same document, e.g. { $expr: { $gt: [\"$spent\", \"$budget\"] } }."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each array operator to what it checks.",
+      "pairs": [
+        { "left": "$all", "right": "The array contains all listed values" },
+        { "left": "$size", "right": "The array has exactly N elements" },
+        { "left": "$elemMatch", "right": "One element satisfies all sub-conditions" },
+        { "left": "$in", "right": "The field equals any value in a list" }
+      ],
+      "explanation": "$all requires all listed values present, $size checks exact length, $elemMatch ties conditions to one element, and $in matches any listed value."
+    }
+  ]
+}

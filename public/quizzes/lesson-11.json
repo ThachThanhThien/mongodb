@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-11",
+  "lessonId": "lesson-11",
+  "title": "Indexes: Making Queries Fast",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What does MongoDB do to answer a query when no index supports it?",
+      "options": [
+        { "id": "a", "text": "It returns an error" },
+        { "id": "b", "text": "It performs a collection scan, reading every document" },
+        { "id": "c", "text": "It creates an index automatically" },
+        { "id": "d", "text": "It returns only the first document" }
+      ],
+      "answer": "b",
+      "explanation": "Without a supporting index, MongoDB does a COLLSCAN — it reads and checks every document, which is slow on large collections."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "Which are real costs of adding an index? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Extra storage on disk and in memory" },
+        { "id": "b", "text": "Slower writes, since each write maintains affected indexes" },
+        { "id": "c", "text": "Unused indexes cost with no read benefit" },
+        { "id": "d", "text": "Reads on the indexed field become slower" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Indexes cost storage and slow writes, and unused ones are pure overhead. They make reads on the indexed field faster, not slower."
+    },
+    {
+      "id": "q3",
+      "type": "fill-blank",
+      "prompt": "To forbid duplicate emails at the database level, create the index with the option { ____: true }.",
+      "answer": ["unique", "$unique"],
+      "explanation": "A unique index ({ unique: true }) rejects duplicate values with an E11000 error, enforcing no-duplicates in the database itself."
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "Why is an index on a boolean `active` field (only true/false) often not worth it on its own?",
+      "options": [
+        { "id": "a", "text": "Booleans cannot be indexed" },
+        { "id": "b", "text": "It has low selectivity — matching a value barely narrows the results, so it adds cost without much benefit" },
+        { "id": "c", "text": "Indexes only work on strings" },
+        { "id": "d", "text": "It would make the _id index invalid" }
+      ],
+      "answer": "b",
+      "explanation": "A two-valued field barely narrows the result set, so a single-field index on it adds write/storage cost with little read gain (though it can help as part of a compound index)."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "Besides speeding equality and range matches, what else can a single-field index help with?",
+      "options": [
+        { "id": "a", "text": "Sorting by that field, avoiding an in-memory sort" },
+        { "id": "b", "text": "Compressing documents" },
+        { "id": "c", "text": "Automatically deleting old documents" },
+        { "id": "d", "text": "Enforcing the 16 MB size limit" }
+      ],
+      "answer": "a",
+      "explanation": "MongoDB can read a matching index in order to satisfy a sort on that field, avoiding a costly in-memory sort."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each command to what it does.",
+      "pairs": [
+        { "left": "createIndex({ email: 1 })", "right": "Create an ascending index on email" },
+        { "left": "getIndexes()", "right": "List all indexes on the collection" },
+        { "left": "dropIndex(\"email_1\")", "right": "Remove an index by name" },
+        { "left": "createIndex({ email: 1 }, { unique: true })", "right": "Create an index that rejects duplicates" }
+      ],
+      "explanation": "createIndex builds an index, getIndexes lists them, dropIndex removes one, and the unique option enforces no duplicate values."
+    }
+  ]
+}

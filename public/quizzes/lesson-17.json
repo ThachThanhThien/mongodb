@@ -1,0 +1,80 @@
+{
+  "id": "quiz-lesson-17",
+  "lessonId": "lesson-17",
+  "title": "Advanced Aggregation: $lookup, $unwind, and $facet",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What does $lookup produce for each input document, and what is its output field shape?",
+      "options": [
+        { "id": "a", "text": "A single joined field; an object" },
+        { "id": "b", "text": "A left outer join result attached as an array (empty if nothing matches)" },
+        { "id": "c", "text": "It replaces the document with the matched one" },
+        { "id": "d", "text": "It deletes documents that have no match" }
+      ],
+      "answer": "b",
+      "explanation": "$lookup is a left outer join: it attaches matching documents from the other collection as an array in the `as` field, which is empty when there is no match."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "A document has tags: [\"a\", \"b\", \"c\"]. What does { $unwind: \"$tags\" } produce?",
+      "options": [
+        { "id": "a", "text": "One document with tags joined into a string" },
+        { "id": "b", "text": "Three documents, one per tag, with the rest of the document duplicated" },
+        { "id": "c", "text": "The original document unchanged" },
+        { "id": "d", "text": "An error" }
+      ],
+      "answer": "b",
+      "explanation": "$unwind outputs one document per array element, duplicating the other fields — so a 3-element array yields 3 documents."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "After a $lookup, why add preserveNullAndEmptyArrays: true to $unwind?",
+      "options": [
+        { "id": "a", "text": "To sort the array" },
+        { "id": "b", "text": "To keep documents whose join produced no match (empty array) instead of dropping them" },
+        { "id": "c", "text": "To make the join use an index" },
+        { "id": "d", "text": "To limit results to non-null values" }
+      ],
+      "answer": "b",
+      "explanation": "By default $unwind drops documents with an empty/missing array; preserveNullAndEmptyArrays keeps unmatched left documents, preserving the outer-join semantics."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "The stage that runs several sub-pipelines over the same input and returns all their results together is ____.",
+      "answer": ["$facet", "facet"],
+      "explanation": "$facet computes multiple sub-pipelines on the same input in one pass — ideal for dashboards needing several answers at once."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "How do you make a $lookup join fast?",
+      "options": [
+        { "id": "a", "text": "Ensure the foreignField it joins on is indexed" },
+        { "id": "b", "text": "Always join on a boolean field" },
+        { "id": "c", "text": "Avoid using $match anywhere in the pipeline" },
+        { "id": "d", "text": "Run it as the last stage only" }
+      ],
+      "answer": "a",
+      "explanation": "$lookup is much faster when the foreignField is indexed (joining on _id is already indexed); an unindexed foreignField causes a scan per input document."
+    },
+    {
+      "id": "q6",
+      "type": "ordering",
+      "prompt": "Order the stages to join orders to customers and then filter by the customer's country.",
+      "items": [
+        { "id": "lookup", "text": "$lookup customers into a `customer` array" },
+        { "id": "unwind", "text": "$unwind `$customer` to flatten to an object" },
+        { "id": "match", "text": "$match on customer.country" },
+        { "id": "project", "text": "$project the fields to return" }
+      ],
+      "answer": ["lookup", "unwind", "match", "project"],
+      "explanation": "Join first, flatten the array to an object, then you can $match on the joined field, and finally shape the output."
+    }
+  ]
+}

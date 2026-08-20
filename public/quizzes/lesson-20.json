@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-20",
+  "lessonId": "lesson-20",
+  "title": "Replication and High Availability",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "In a replica set, which member accepts writes?",
+      "options": [
+        { "id": "a", "text": "Any secondary" },
+        { "id": "b", "text": "Exactly one primary" },
+        { "id": "c", "text": "The arbiter" },
+        { "id": "d", "text": "All members simultaneously" }
+      ],
+      "answer": "b",
+      "explanation": "A replica set has exactly one primary that receives all writes; secondaries copy the data and can serve reads or be elected primary."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "How do secondaries keep in sync with the primary?",
+      "options": [
+        { "id": "a", "text": "They re-run the client's queries" },
+        { "id": "b", "text": "They tail the primary's oplog and apply each recorded operation" },
+        { "id": "c", "text": "They copy the entire database every second" },
+        { "id": "d", "text": "They share the same disk" }
+      ],
+      "answer": "b",
+      "explanation": "Secondaries continuously tail the oplog (a capped operations log) and apply its operations; because this is asynchronous, secondaries can lag behind the primary."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "Why should a replica set use an odd number of voting members?",
+      "options": [
+        { "id": "a", "text": "To store more data" },
+        { "id": "b", "text": "Elections need a majority; an odd count avoids ties and keeps a majority reachable after a failure" },
+        { "id": "c", "text": "Even numbers are not allowed" },
+        { "id": "d", "text": "It makes writes faster" }
+      ],
+      "answer": "b",
+      "explanation": "A new primary needs majority votes; an odd number of voters avoids ties and ensures a majority can still form after one member is lost."
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "Does adding more replica-set members increase write throughput?",
+      "options": [
+        { "id": "a", "text": "Yes, writes are spread across all members" },
+        { "id": "b", "text": "No — all writes go to the single primary; replication is for availability, and sharding is for write scaling" },
+        { "id": "c", "text": "Only if you add an arbiter" },
+        { "id": "d", "text": "Yes, secondaries accept writes too" }
+      ],
+      "answer": "b",
+      "explanation": "All writes still go to the one primary, so replication doesn't scale writes; it provides redundancy and read offloading. Sharding scales writes horizontally."
+    },
+    {
+      "id": "q5",
+      "type": "fill-blank",
+      "prompt": "To make a write survive a primary failure, use the write concern w: ____.",
+      "answer": ["majority", "\"majority\""],
+      "explanation": "w: \"majority\" waits until a majority of members acknowledge the write, so it isn't rolled back if the primary fails right after acknowledging."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each replica-set term to its meaning.",
+      "pairs": [
+        { "left": "Primary", "right": "The member that accepts writes" },
+        { "left": "Secondary", "right": "A data-bearing copy that can serve reads" },
+        { "left": "Arbiter", "right": "Votes in elections but holds no data" },
+        { "left": "Oplog", "right": "The operations log secondaries replicate from" }
+      ],
+      "explanation": "The primary takes writes, secondaries copy data, arbiters only vote, and the oplog is the log secondaries tail to stay in sync."
+    }
+  ]
+}

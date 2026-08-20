@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-16",
+  "lessonId": "lesson-16",
+  "title": "Update Operators and Working with Arrays",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the difference between $push and $addToSet?",
+      "options": [
+        { "id": "a", "text": "$push adds only if absent; $addToSet always appends" },
+        { "id": "b", "text": "$push always appends (duplicates allowed); $addToSet appends only if the value isn't already present" },
+        { "id": "c", "text": "They are identical" },
+        { "id": "d", "text": "$push removes elements; $addToSet adds them" }
+      ],
+      "answer": "b",
+      "explanation": "$push appends unconditionally (duplicates allowed); $addToSet adds an element only if it isn't already in the array."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "The positional $ operator updates which element, and what must the query include?",
+      "options": [
+        { "id": "a", "text": "The last element; the query needs nothing special" },
+        { "id": "b", "text": "The first element that matched the query filter; the array field must appear in the filter" },
+        { "id": "c", "text": "All elements; arrayFilters is required" },
+        { "id": "d", "text": "A random element" }
+      ],
+      "answer": "b",
+      "explanation": "$ refers to the first array element matched by the query, so the filter must reference the array (e.g. { \"items.sku\": \"A\" }) for $ to know which element to update."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "You want to update every array element whose price <= 5. Which mechanism do you use?",
+      "options": [
+        { "id": "a", "text": "The positional $ alone" },
+        { "id": "b", "text": "$[<identifier>] together with arrayFilters" },
+        { "id": "c", "text": "$pop with a condition" },
+        { "id": "d", "text": "$addToSet" }
+      ],
+      "answer": "b",
+      "explanation": "The filtered positional operator $[<identifier>] with arrayFilters updates every element matching the named condition."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "To keep only the last 10 elements each time you append, combine $push with $each and ____.",
+      "answer": ["$slice", "slice"],
+      "explanation": "$push with $each and $slice (e.g. $slice: -10) appends and trims the array to its most recent 10 elements, bounding its growth."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "What does $pull do?",
+      "options": [
+        { "id": "a", "text": "Removes one element from the end of the array" },
+        { "id": "b", "text": "Removes every array element matching a value or condition" },
+        { "id": "c", "text": "Adds an element if it is missing" },
+        { "id": "d", "text": "Sorts the array" }
+      ],
+      "answer": "b",
+      "explanation": "$pull removes all elements that match the given value or condition; $pop is the one that removes a single element from an end."
+    },
+    {
+      "id": "q6",
+      "type": "match-pair",
+      "prompt": "Match each array operator to what it does.",
+      "pairs": [
+        { "left": "$push", "right": "Append an element (duplicates allowed)" },
+        { "left": "$addToSet", "right": "Append only if not already present" },
+        { "left": "$pop", "right": "Remove one element from an end" },
+        { "left": "$[]", "right": "Update every element of the array" }
+      ],
+      "explanation": "$push appends, $addToSet adds uniquely, $pop removes from an end, and $[] targets all elements."
+    }
+  ]
+}

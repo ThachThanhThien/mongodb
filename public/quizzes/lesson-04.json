@@ -1,0 +1,80 @@
+{
+  "id": "quiz-lesson-04",
+  "lessonId": "lesson-04",
+  "title": "Databases and Collections",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "ordering",
+      "prompt": "Order MongoDB's container hierarchy from the outermost to the innermost.",
+      "items": [
+        { "id": "server", "text": "Server (mongod)" },
+        { "id": "database", "text": "Database" },
+        { "id": "collection", "text": "Collection" },
+        { "id": "document", "text": "Document" }
+      ],
+      "answer": ["server", "database", "collection", "document"],
+      "explanation": "A server holds databases, a database holds collections, and a collection holds documents."
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "Which of these are reserved MongoDB databases you should not use for app data? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "admin" },
+        { "id": "b", "text": "local" },
+        { "id": "c", "text": "config" },
+        { "id": "d", "text": "shop" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "admin, local, and config are reserved system databases. 'shop' is just an ordinary application database name."
+    },
+    {
+      "id": "q3",
+      "type": "fill-blank",
+      "prompt": "The fully-qualified 'database.collection' name of a collection (e.g. shop.products) is called a ____.",
+      "answer": ["namespace", "Namespace"],
+      "explanation": "A namespace is the fully-qualified database.collection name, such as shop.products."
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "Which index does MongoDB create automatically for every new collection?",
+      "options": [
+        { "id": "a", "text": "A text index on all string fields" },
+        { "id": "b", "text": "A unique index on the _id field" },
+        { "id": "c", "text": "No indexes are created automatically" },
+        { "id": "d", "text": "A compound index on every field" }
+      ],
+      "answer": "b",
+      "explanation": "Every collection gets a unique index on _id automatically, which is why _id lookups are fast and _id values must be unique."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "What best describes a capped collection?",
+      "options": [
+        { "id": "a", "text": "A collection whose documents cannot be read" },
+        { "id": "b", "text": "A fixed-size collection that keeps insertion order and overwrites the oldest documents when full" },
+        { "id": "c", "text": "A collection that enforces a strict schema" },
+        { "id": "d", "text": "A collection stored only in the config database" }
+      ],
+      "answer": "b",
+      "explanation": "A capped collection is bounded in size, preserves insertion order, and automatically removes the oldest documents when it reaches its cap — like a circular buffer."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "You insert into db.Orders but later query db.orders and find nothing. Why?",
+      "options": [
+        { "id": "a", "text": "Inserts are delayed by several minutes" },
+        { "id": "b", "text": "Collection names are case-sensitive, so Orders and orders are different collections" },
+        { "id": "c", "text": "MongoDB merged them into one collection" },
+        { "id": "d", "text": "You must run show collections before querying" }
+      ],
+      "answer": "b",
+      "explanation": "Collection names are case-sensitive: `Orders` and `orders` are distinct collections, so data written to one is invisible to a query on the other."
+    }
+  ]
+}

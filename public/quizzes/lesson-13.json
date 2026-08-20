@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-13",
+  "lessonId": "lesson-13",
+  "title": "Schema Validation with JSON Schema",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which validator syntax does MongoDB recommend for enforcing document structure?",
+      "options": [
+        { "id": "a", "text": "$jsonSchema" },
+        { "id": "b", "text": "$where with JavaScript" },
+        { "id": "c", "text": "A CREATE TABLE statement" },
+        { "id": "d", "text": "A unique index" }
+      ],
+      "answer": "a",
+      "explanation": "$jsonSchema is the recommended validator: it declares required fields, types, and value constraints for a collection."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Why use `bsonType` instead of JSON Schema's `type` in a MongoDB validator?",
+      "options": [
+        { "id": "a", "text": "They are identical; it doesn't matter" },
+        { "id": "b", "text": "`type` only knows JSON types, so it can't require BSON types like objectId, decimal, or date" },
+        { "id": "c", "text": "`bsonType` is faster to evaluate" },
+        { "id": "d", "text": "`type` is not allowed in MongoDB at all" }
+      ],
+      "answer": "b",
+      "explanation": "JSON Schema's `type` covers only JSON types; `bsonType` is needed to constrain true BSON types such as objectId, decimal, and date."
+    },
+    {
+      "id": "q3",
+      "type": "match-pair",
+      "prompt": "Match each validation option to its meaning.",
+      "pairs": [
+        { "left": "validationAction: error", "right": "Reject invalid writes (default)" },
+        { "left": "validationAction: warn", "right": "Allow invalid writes but log a warning" },
+        { "left": "validationLevel: strict", "right": "Validate all inserts and updates" },
+        { "left": "validationLevel: moderate", "right": "Spare existing invalid documents" }
+      ],
+      "explanation": "error rejects and warn logs; strict validates every write while moderate leaves already-invalid documents alone."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "To add or change a validator on an EXISTING collection without recreating it, run the ____ command.",
+      "answer": ["collMod", "collmod"],
+      "explanation": "collMod (collection modify) attaches or updates a validator on an existing collection; it applies to future writes."
+    },
+    {
+      "id": "q5",
+      "type": "multiple-choice",
+      "prompt": "Which $jsonSchema keywords constrain a field's value? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "enum (must be one of a fixed list)" },
+        { "id": "b", "text": "minimum / maximum (numeric bounds)" },
+        { "id": "c", "text": "pattern (a regex a string must match)" },
+        { "id": "d", "text": "dropIndex (removes an index)" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "enum, minimum/maximum, and pattern all constrain values. dropIndex is an index command, unrelated to schema validation."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "Does schema validation contradict MongoDB's flexible schema?",
+      "options": [
+        { "id": "a", "text": "Yes — it makes every field mandatory and fixed" },
+        { "id": "b", "text": "No — it complements it; you constrain only chosen fields and can keep the rest flexible" },
+        { "id": "c", "text": "Yes — it converts the collection to relational tables" },
+        { "id": "d", "text": "No — because validation does nothing at all" }
+      ],
+      "answer": "b",
+      "explanation": "Validation adds guardrails only where you want them; with additionalProperties: true and gradual rollout, the rest of the schema stays flexible."
+    }
+  ]
+}

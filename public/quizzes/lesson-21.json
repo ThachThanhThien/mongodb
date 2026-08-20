@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-21",
+  "lessonId": "lesson-21",
+  "title": "Sharding and Horizontal Scaling",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What does sharding provide that replication does not?",
+      "options": [
+        { "id": "a", "text": "Automatic failover" },
+        { "id": "b", "text": "Horizontal scaling of writes and storage across multiple servers" },
+        { "id": "c", "text": "A backup copy of the data" },
+        { "id": "d", "text": "Schema validation" }
+      ],
+      "answer": "b",
+      "explanation": "Sharding partitions data across shards so writes and storage scale horizontally; replication (all writes to one primary) provides availability, not write scaling."
+    },
+    {
+      "id": "q2",
+      "type": "match-pair",
+      "prompt": "Match each sharded-cluster component to its role.",
+      "pairs": [
+        { "left": "Shard", "right": "Holds a subset of the data (itself a replica set)" },
+        { "left": "Config servers", "right": "Store metadata about which data is on which shard" },
+        { "left": "mongos", "right": "Router clients connect to; directs queries to shards" },
+        { "left": "Chunk", "right": "A contiguous range of shard-key values" }
+      ],
+      "explanation": "Shards store data, config servers hold the metadata, mongos routes queries, and chunks are the ranges the balancer moves between shards."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which properties make a GOOD shard key? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "High cardinality (many distinct values)" },
+        { "id": "b", "text": "Even distribution (no single dominant value)" },
+        { "id": "c", "text": "A monotonically increasing value like a timestamp" },
+        { "id": "d", "text": "A non-monotonic write pattern" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "Good shard keys have high cardinality, even distribution, and a non-monotonic write pattern. A monotonically increasing key concentrates all new writes on one shard (a hotspot)."
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "Why does a ranged shard key on an ever-increasing timestamp cause a write hotspot?",
+      "options": [
+        { "id": "a", "text": "Timestamps cannot be indexed" },
+        { "id": "b", "text": "Every new document has the newest value, so it always targets the same 'latest' chunk on one shard" },
+        { "id": "c", "text": "Ranged sharding only uses one shard total" },
+        { "id": "d", "text": "The balancer stops running" }
+      ],
+      "answer": "b",
+      "explanation": "With ranged sharding, monotonically increasing keys send every insert to the highest chunk on one shard, so that shard absorbs all writes while others stay idle."
+    },
+    {
+      "id": "q5",
+      "type": "fill-blank",
+      "prompt": "A query that includes the shard key can be routed to specific shards; this is called a ____ query (as opposed to scatter-gather).",
+      "answer": ["targeted", "targetted"],
+      "explanation": "A targeted query includes the shard key so mongos routes it to only the relevant shard(s); omitting the shard key forces a scatter-gather broadcast to all shards."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "When should you shard a collection?",
+      "options": [
+        { "id": "a", "text": "Always, from the very start of a project" },
+        { "id": "b", "text": "Only when a single replica set is genuinely outgrown in data size, write throughput, or working set" },
+        { "id": "c", "text": "Whenever you add a second index" },
+        { "id": "d", "text": "Never — sharding is deprecated" }
+      ],
+      "answer": "b",
+      "explanation": "Sharding adds operational complexity, and a single well-indexed replica set handles a lot; shard only when a workload truly exceeds one server's capacity."
+    }
+  ]
+}

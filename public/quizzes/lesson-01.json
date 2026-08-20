@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-01",
+  "lessonId": "lesson-01",
+  "title": "What Is MongoDB?",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which best describes MongoDB?",
+      "options": [
+        { "id": "a", "text": "A relational database that stores data in fixed tables of rows and columns" },
+        { "id": "b", "text": "An open-source document database that stores JSON-like documents" },
+        { "id": "c", "text": "A spreadsheet application" },
+        { "id": "d", "text": "A programming language for the web" }
+      ],
+      "answer": "b",
+      "explanation": "MongoDB is an open-source document database in the NoSQL family; it stores data as JSON-like documents rather than in relational tables."
+    },
+    {
+      "id": "q2",
+      "type": "match-pair",
+      "prompt": "Match each relational term to its MongoDB equivalent.",
+      "pairs": [
+        { "left": "Table", "right": "Collection" },
+        { "left": "Row / record", "right": "Document" },
+        { "left": "Column", "right": "Field" },
+        { "left": "Database", "right": "Database (container of collections)" }
+      ],
+      "explanation": "A table maps to a collection, a row to a document, a column to a field, and a database stays a database — a container of collections."
+    },
+    {
+      "id": "q3",
+      "type": "ordering",
+      "prompt": "Order these from the smallest unit to the largest container.",
+      "items": [
+        { "id": "field", "text": "Field" },
+        { "id": "document", "text": "Document" },
+        { "id": "collection", "text": "Collection" },
+        { "id": "database", "text": "Database" }
+      ],
+      "answer": ["field", "document", "collection", "database"],
+      "explanation": "A field is one value inside a document; documents live in a collection; collections live in a database."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "Which statements about MongoDB's flexible schema are TRUE? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Documents in one collection need not all have the same fields" },
+        { "id": "b", "text": "It means you never have to think about data modeling" },
+        { "id": "c", "text": "MongoDB can still enforce a schema when you want it to" },
+        { "id": "d", "text": "It is useful for letting data structures evolve over time" }
+      ],
+      "answer": ["a", "c", "d"],
+      "explanation": "A flexible schema lets documents differ and lets structures evolve, and MongoDB can enforce a schema via validation — but it does not remove the need to model your data."
+    },
+    {
+      "id": "q5",
+      "type": "fill-blank",
+      "prompt": "The interactive JavaScript shell used to run MongoDB commands in this course is called ____.",
+      "answer": ["mongosh", "MongoDB Shell", "the MongoDB Shell"],
+      "explanation": "mongosh is the MongoDB Shell — an interactive JavaScript prompt for running commands against a MongoDB server."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "Which statement about MongoDB versus relational databases is the most honest?",
+      "options": [
+        { "id": "a", "text": "MongoDB is always faster and should replace all relational databases" },
+        { "id": "b", "text": "MongoDB has no schema, so it needs no design" },
+        { "id": "c", "text": "MongoDB is a different data shape that fits some problems better and others worse" },
+        { "id": "d", "text": "MongoDB cannot represent relationships between data" }
+      ],
+      "answer": "c",
+      "explanation": "MongoDB is not universally faster or a drop-in replacement; it is a different shape with different strengths, and it represents relationships by embedding or referencing."
+    }
+  ]
+}

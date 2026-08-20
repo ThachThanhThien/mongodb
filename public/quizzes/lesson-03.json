@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-03",
+  "lessonId": "lesson-03",
+  "title": "Installing MongoDB and the mongosh Shell",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which statement correctly distinguishes mongod from mongosh?",
+      "options": [
+        { "id": "a", "text": "mongod is the shell you type into; mongosh is the server" },
+        { "id": "b", "text": "mongod is the server process that stores data; mongosh is the shell that connects to it" },
+        { "id": "c", "text": "They are two names for the same program" },
+        { "id": "d", "text": "mongod is a cloud service; mongosh is a desktop app" }
+      ],
+      "answer": "b",
+      "explanation": "mongod is the long-running server that stores data and answers queries; mongosh is the interactive client shell you use to send it commands."
+    },
+    {
+      "id": "q2",
+      "type": "fill-blank",
+      "prompt": "By default, a mongod server listens on TCP port ____.",
+      "answer": ["27017", "27,017"],
+      "explanation": "27017 is MongoDB's default port, which is why plain `mongosh` connects to localhost:27017."
+    },
+    {
+      "id": "q3",
+      "type": "single-choice",
+      "prompt": "You run `use analytics` on a brand-new name, then `show dbs`, but 'analytics' is not listed. Why?",
+      "options": [
+        { "id": "a", "text": "The command failed silently" },
+        { "id": "b", "text": "MongoDB creates databases lazily — 'analytics' appears only after you write data into it" },
+        { "id": "c", "text": "You need admin rights to see it" },
+        { "id": "d", "text": "Database names must be uppercase" }
+      ],
+      "answer": "b",
+      "explanation": "Databases and collections are created lazily, on the first write. `use analytics` selects it, but it won't show in `show dbs` until it contains data."
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "Which are valid ways to get a MongoDB server for this course? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Install the free Community Server locally" },
+        { "id": "b", "text": "Deploy a free-tier M0 cluster on MongoDB Atlas" },
+        { "id": "c", "text": "Run the official mongo image in Docker" },
+        { "id": "d", "text": "Just open mongosh — it is a database by itself, no server needed" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Local Community Server, Atlas M0, and the Docker image all give you a running mongod. mongosh alone is only a client — it always needs a server to connect to."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each shell command to what it does.",
+      "pairs": [
+        { "left": "show dbs", "right": "List the databases that hold data" },
+        { "left": "use shop", "right": "Switch to the 'shop' database" },
+        { "left": "show collections", "right": "List collections in the current database" },
+        { "left": "db", "right": "Print the current database name" }
+      ],
+      "explanation": "`show dbs` lists databases, `use shop` switches to one, `show collections` lists collections in the current database, and `db` names the current database."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "Connecting to Atlas, you get a network/timeout error even though the connection string is correct. What is a common cause?",
+      "options": [
+        { "id": "a", "text": "Your current IP address is not on the Atlas access list" },
+        { "id": "b", "text": "Atlas only accepts SQL clients" },
+        { "id": "c", "text": "mongosh cannot connect to the cloud" },
+        { "id": "d", "text": "Databases must be created before connecting" }
+      ],
+      "answer": "a",
+      "explanation": "Atlas restricts access by IP; a correct URI still fails if your current IP isn't allow-listed. Add your IP in the Atlas network access settings."
+    }
+  ]
+}

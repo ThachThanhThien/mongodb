@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-12",
+  "lessonId": "lesson-12",
+  "title": "Data Modeling: Embedding vs. Referencing",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the guiding principle for choosing between embedding and referencing?",
+      "options": [
+        { "id": "a", "text": "Always normalize into separate collections, like relational tables" },
+        { "id": "b", "text": "Data that is accessed together should be stored together" },
+        { "id": "c", "text": "Always embed everything into one document" },
+        { "id": "d", "text": "Never duplicate any field" }
+      ],
+      "answer": "b",
+      "explanation": "Model around access patterns: embed data you read together, reference data you read independently."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "You have a server document and millions of ever-growing log lines. How should you model it?",
+      "options": [
+        { "id": "a", "text": "Embed all log lines in an array inside the server document" },
+        { "id": "b", "text": "Reference — store logs in their own collection linked by serverId" },
+        { "id": "c", "text": "Store each log as a field name on the server document" },
+        { "id": "d", "text": "Store logs in the server's _id" }
+      ],
+      "answer": "b",
+      "explanation": "An unbounded, huge set (one-to-squillions) must be referenced; embedding would burst the 16 MB document limit and bloat every server read."
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which are good reasons to REFERENCE rather than embed? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "The related data is unbounded or very large" },
+        { "id": "b", "text": "The data is shared across many documents (many-to-many)" },
+        { "id": "c", "text": "The data changes often and you don't want many copies" },
+        { "id": "d", "text": "The related data is small and always read with the parent" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Reference large/unbounded, shared, or frequently-changing data. Small data always read with the parent is a good candidate to embed."
+    },
+    {
+      "id": "q4",
+      "type": "fill-blank",
+      "prompt": "Deliberately duplicating some fields to avoid a join and speed reads is called ____.",
+      "answer": ["denormalization", "denormalisation"],
+      "explanation": "Denormalization stores copies of stable or snapshot fields where they are read, trading duplication for fewer joins."
+    },
+    {
+      "id": "q5",
+      "type": "match-pair",
+      "prompt": "Match each relationship to a typical modeling choice.",
+      "pairs": [
+        { "left": "One-to-few (user's addresses)", "right": "Embed" },
+        { "left": "One-to-squillions (log lines)", "right": "Reference" },
+        { "left": "Many-to-many (students and courses)", "right": "Reference on one or both sides" },
+        { "left": "Order's price at purchase time", "right": "Denormalize as a snapshot" }
+      ],
+      "explanation": "Few and read-together → embed; unbounded → reference; many-to-many → reference; a value you want frozen → denormalize as a snapshot."
+    },
+    {
+      "id": "q6",
+      "type": "single-choice",
+      "prompt": "Why is an unbounded embedded array an anti-pattern?",
+      "options": [
+        { "id": "a", "text": "MongoDB forbids arrays entirely" },
+        { "id": "b", "text": "It grows toward the 16 MB document limit and makes every read of the parent larger and slower" },
+        { "id": "c", "text": "Arrays cannot be indexed" },
+        { "id": "d", "text": "It automatically deletes old elements" }
+      ],
+      "answer": "b",
+      "explanation": "An array that only ever appends pushes the document toward the 16 MB cap and forces every parent read to drag the whole history along; such data belongs in a referenced collection."
+    }
+  ]
+}

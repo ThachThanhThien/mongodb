@@ -1,0 +1,79 @@
+{
+  "id": "quiz-lesson-07",
+  "lessonId": "lesson-07",
+  "title": "Updating Documents",
+  "passingScore": 60,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which command changes only the `price` field of a document, leaving other fields intact?",
+      "options": [
+        { "id": "a", "text": "db.products.replaceOne({ _id: 1 }, { price: 8.99 })" },
+        { "id": "b", "text": "db.products.updateOne({ _id: 1 }, { $set: { price: 8.99 } })" },
+        { "id": "c", "text": "db.products.updateOne({ _id: 1 }, { price: 8.99 })" },
+        { "id": "d", "text": "db.products.find({ _id: 1 }, { price: 8.99 })" }
+      ],
+      "answer": "b",
+      "explanation": "$set changes just the named field and leaves the rest alone. replaceOne would drop the other fields, and updateOne without an operator is an error."
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "What happens to fields you don't include when you call replaceOne?",
+      "options": [
+        { "id": "a", "text": "They are preserved automatically" },
+        { "id": "b", "text": "They are dropped — replaceOne overwrites the whole document (keeping only _id)" },
+        { "id": "c", "text": "They are moved to a backup collection" },
+        { "id": "d", "text": "replaceOne fails unless all fields are listed" }
+      ],
+      "answer": "b",
+      "explanation": "replaceOne swaps the entire matched document for the replacement, keeping only _id, so any field not in the replacement is lost."
+    },
+    {
+      "id": "q3",
+      "type": "match-pair",
+      "prompt": "Match each update operator to what it does.",
+      "pairs": [
+        { "left": "$set", "right": "Set a field's value (creating it if absent)" },
+        { "left": "$unset", "right": "Remove a field entirely" },
+        { "left": "$inc", "right": "Increment or decrement a number" },
+        { "left": "$rename", "right": "Rename a field" }
+      ],
+      "explanation": "$set assigns, $unset removes, $inc adds to a number, and $rename changes a field's name."
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "What does { upsert: true } do when no document matches the filter?",
+      "options": [
+        { "id": "a", "text": "It raises an error" },
+        { "id": "b", "text": "It inserts a new document built from the filter plus the update" },
+        { "id": "c", "text": "It updates every document in the collection" },
+        { "id": "d", "text": "It does nothing" }
+      ],
+      "answer": "b",
+      "explanation": "With upsert, a matching document is updated; if none matches, MongoDB inserts a new one (from the filter and update) and reports its upsertedId."
+    },
+    {
+      "id": "q5",
+      "type": "single-choice",
+      "prompt": "Why prefer $inc over reading a counter, adding one in your code, and writing it back?",
+      "options": [
+        { "id": "a", "text": "$inc is a single atomic operation, avoiding lost updates under concurrency" },
+        { "id": "b", "text": "$inc encrypts the value" },
+        { "id": "c", "text": "Read-modify-write is not allowed in MongoDB" },
+        { "id": "d", "text": "$inc automatically creates an index" }
+      ],
+      "answer": "a",
+      "explanation": "$inc modifies the value atomically on the server, so two concurrent increments both count; a read-modify-write can race and lose an update."
+    },
+    {
+      "id": "q6",
+      "type": "fill-blank",
+      "prompt": "In an update result, the field ____ tells you how many documents the filter matched.",
+      "answer": ["matchedCount", "matched count"],
+      "explanation": "matchedCount reports how many documents the filter matched; modifiedCount reports how many were actually changed."
+    }
+  ]
+}
