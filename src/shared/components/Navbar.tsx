@@ -1,4 +1,5 @@
 import { NavLink, Link } from 'react-router-dom';
+import { PortalMark, PORTAL_URL } from './PortalMark';
 import { useTheme } from '../../core/context/ThemeContext';
 import { MongoDBLogo } from './MongoDBLogo';
 
@@ -26,6 +27,23 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-30 border-b border-ink-200/80 bg-ink-50/85 backdrop-blur-xl dark:border-ink-800/80 dark:bg-ink-950/85">
         <nav className="mx-auto flex h-16 max-w-7xl items-center gap-1 px-4 sm:px-6" aria-label="Main">
+          {/*
+            Breadcrumb: Learning Portal / this course. The portal is the parent of
+            every course, so its mark leads back to the list of all courses. On
+            narrow screens (and beside the desktop links at md) only the mark shows.
+          */}
+          <a
+            href={PORTAL_URL}
+            className="focusable group/portal -ml-1.5 flex h-10 shrink-0 items-center gap-2 rounded-lg px-1.5 text-sm font-medium text-ink-500 transition duration-200 hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
+            aria-label="Learning Portal: all courses"
+            title="All courses"
+          >
+            <PortalMark className="h-4 w-4 transition duration-300 group-hover/portal:-rotate-12" />
+            <span className="hidden whitespace-nowrap sm:inline md:hidden lg:inline">Learning Portal</span>
+          </a>
+          <span className="mr-1.5 shrink-0 text-lg font-light text-ink-300 select-none dark:text-ink-700" aria-hidden="true">
+            /
+          </span>
           <Link to="/" className="focusable group mr-1 flex shrink-0 items-center gap-2.5 rounded-xl py-1">
             <MongoDBLogo className="h-8 w-8 text-brand-500 transition duration-500 group-hover:scale-110" />
             <span className="text-base font-extrabold text-ink-900 dark:text-white">

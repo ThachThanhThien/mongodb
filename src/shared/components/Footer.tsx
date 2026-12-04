@@ -1,3 +1,4 @@
+import { PortalMark, PORTAL_URL } from './PortalMark';
 import { MongoDBLogo } from './MongoDBLogo';
 
 export function Footer() {
@@ -12,6 +13,16 @@ export function Footer() {
           A frontend-only, file-driven course. Drop in a Markdown file and a manifest entry to add a
           lesson — no backend required.
         </p>
+        <a
+          href={PORTAL_URL}
+          className="focusable group/portal flex items-center gap-1.5 rounded text-sm text-ink-500 transition hover:text-ink-900 dark:text-ink-400 dark:hover:text-white"
+        >
+          Part of
+          <PortalMark className="h-3.5 w-3.5 transition duration-300 group-hover/portal:-rotate-12" />
+          <span className="font-semibold text-ink-700 group-hover/portal:text-ink-900 dark:text-ink-200 dark:group-hover/portal:text-white">
+            Learning Portal
+          </span>
+        </a>
         <div className="gradient-rule mt-2 max-w-24 opacity-60" />
       </div>
     </footer>
